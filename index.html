@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b43">
+  <meta name="description" content="Registro de mascotas y agenda de citas para un spa canino.">
+  <title>Patitas Spa | Registro y citas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Patitas Spa, inicio">
+      <span class="brand-mark">🐾</span>
+      <span><strong>Patitas Spa</strong><small>Bienestar para tu mejor amigo</small></span>
+    </a>
+    <nav><a href="#registro">Registrar mascota</a><a href="#agenda">Agendar cita</a><a href="#mascotas">Mascotas</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SPA CANINO · CUIDADO CON AMOR</span>
+        <h1>Un día de mimos<br><em>para cada patita.</em></h1>
+        <p>Registra a tu compañero peludo y reserva su próximo baño, corte o sesión de cuidado en pocos pasos.</p>
+        <a class="primary-link" href="#registro">Comenzar registro <span>→</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustración de un perro feliz">
+        <div class="sun"></div><div class="bubble bubble-one">✦</div><div class="bubble bubble-two">♡</div>
+        <div class="dog">🐶</div>
+        <div class="hero-note"><span>♡</span> Cuidado personalizado</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Resumen">
+      <div><span class="stat-icon">🐕</span><strong id="petCount">0</strong><small>Mascotas registradas</small></div>
+      <div><span class="stat-icon">📅</span><strong id="appointmentCount">0</strong><small>Citas agendadas</small></div>
+      <div><span class="stat-icon">✨</span><strong>100%</strong><small>Amor por las mascotas</small></div>
+    </section>
+
+    <section class="section-grid">
+      <section class="panel" id="registro">
+        <div class="section-heading"><span class="step">01</span><div><p class="eyebrow">NUEVO CLIENTE</p><h2>Registro de mascota</h2></div></div>
+        <p class="muted">Cuéntanos un poco sobre tu compañero para brindarle el mejor cuidado.</p>
+        <form id="petForm">
+          <div class="form-grid">
+            <label>Nombre de la mascota<input name="name" required placeholder="Ej. Max"></label>
+            <label>Especie<select name="species" required><option value="">Seleccionar</option><option>Perro</option><option>Gato</option><option>Otro</option></select></label>
+            <label>Raza<input name="breed" placeholder="Ej. Golden retriever"></label>
+            <label>Edad<input name="age" placeholder="Ej. 2 años"></label>
+            <label>Nombre del dueño<input name="owner" required placeholder="Tu nombre"></label>
+            <label>Teléfono de contacto<input name="phone" type="tel" required placeholder="09XXXXXXXX"></label>
+            <label class="full">Alergias o indicaciones especiales<textarea name="notes" rows="3" placeholder="Cuéntanos si debemos tener algún cuidado especial..."></textarea></label>
+          </div>
+          <button class="button" type="submit">Guardar mascota <span>＋</span></button>
+          <p class="form-message" id="petMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel appointment-panel" id="agenda">
+        <div class="section-heading"><span class="step">02</span><div><p class="eyebrow">RESERVA TU MOMENTO</p><h2>Agendar una cita</h2></div></div>
+        <p class="muted">Elige la mascota, el servicio y el horario que prefieras.</p>
+        <form id="appointmentForm">
+          <label>Mascota<select name="petId" id="petSelect" required><option value="">Primero registra una mascota</option></select></label>
+          <label>Servicio<select name="service" required><option value="">Seleccionar servicio</option><option>Baño y secado</option><option>Corte de pelo</option><option>Baño + corte</option><option>Corte de uñas</option><option>Limpieza de oídos</option><option>Paquete de spa completo</option></select></label>
+          <div class="form-grid">
+            <label>Fecha<input name="date" type="date" id="appointmentDate" required></label>
+            <label>Hora<select name="time" required><option value="">Seleccionar</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
+          </div>
+          <label>Notas para la cita<textarea name="notes" rows="3" placeholder="Algún detalle que debamos conocer..."></textarea></label>
+          <button class="button button-dark" type="submit">Confirmar cita <span>→</span></button>
+          <p class="form-message" id="appointmentMessage" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section class="records" id="mascotas">
+      <div class="records-heading"><div><p class="eyebrow">TU FAMILIA PELUDA</p><h2>Registros y próximas citas</h2></div><span class="records-paw">🐾</span></div>
+      <div class="record-columns">
+        <div><h3>Mascotas registradas</h3><div id="petList" class="record-list"><p class="empty">Aún no hay mascotas registradas.</p></div></div>
+        <div><h3>Agenda de citas</h3><div id="appointmentList" class="record-list"><p class="empty">Todavía no hay citas agendadas.</p></div></div>
+      </div>
+      <p class="storage-note">🔒 Los datos se guardan en este navegador mediante almacenamiento local. No se envían a un servidor.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">🐾</span><strong>Patitas Spa</strong></a><p>Hecho con cariño para quienes llenan nuestros días de alegría.</p><small>© <span id="year"></span> Patitas Spa</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
